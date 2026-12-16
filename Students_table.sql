@@ -1,0 +1,19 @@
+USE LMS
+GO
+
+CREATE TABLE STUDENTS
+(
+    STUDENTID INT PRIMARY KEY,
+    STUDENTNAME VARCHAR (50),
+    AGE SMALLINT,
+    EMAIL VARCHAR(50),
+    COURSE VARCHAR(50), 
+    CGPA DECIMAL(18, 0)
+);
+
+SELECT * FROM STUDENTS;
+
+INSERT INTO STUDENTS VALUES
+(1, 'RAHUL', 21, 'rahul@gmail.com', 'JAVA', 8.0),
+(2, 'LIKITH', 21, 'LIKITH@gmail.com', 'OS', 9.9),
+(3, 'SURAJ', 21, 'SURAJ@gmail.com', 'Critical thinking', 9.9);
