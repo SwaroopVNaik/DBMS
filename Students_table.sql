@@ -17,3 +17,5 @@ INSERT INTO STUDENTS VALUES
 (1, 'RAHUL', 21, 'rahul@gmail.com', 'JAVA', 8.0),
 (2, 'LIKITH', 21, 'LIKITH@gmail.com', 'OS', 9.9),
 (3, 'SURAJ', 21, 'SURAJ@gmail.com', 'Critical thinking', 9.9);
+
+DROP TABLE STUDENTS
