@@ -102,38 +102,44 @@ SELECT FirstName , Phone AS [Contact Number] From Students
 --      and the amount per semester in a column called FeesPerSemester.
 --      Table: Students
 
-
+SELECT FirstName, FeesPaid , FeesPaid / 2 AS [FeesPerSemester] From Students
 
 
 -- HW7. [Medium] Show each teacher's FirstName, ExperienceYears, and their experience in months
 --      in a column called ExperienceMonths.
 --      Table: Teachers
 
+SELECT FirstName, ExperienceYears , ExperienceYears * 12 AS [ExperienceMonths] from Teachers
 
 -- HW8. [Medium] A BE degree takes 4 years. Show each student's FirstName, AdmissionYear, and the year
 --      they are expected to graduate in a column called GraduationYear.
 --      Table: Students
 
+SELECT FirstName, AdmissionYear , AdmissionYear + 0004 AS GraduationYear from Students
 
 -- HW9. [Medium] Show each teacher's full name (first name, a space, last name) in one column called
 --      TeacherName, along with their Designation.
 --      Table: Teachers
 
+SELECT firstname + ' ' + lastname AS [TeacherName] , Designation from Teachers
 
 -- HW10. [Medium] For the notice board, show every department in one column called Department,
 --       in the form  CSE - Computer Science and Engineering.
 --       Table: Departments
 
+SELECT DeptCode + ' - ' + DeptName AS Department from Departments
 
 -- HW11. [Medium] Show each student's FirstName and LastName, and one column called Location
 --       in the form  Mysuru, Karnataka.
 --       Table: Students
 
+SELECT FirstName, LastName, State + ', ' + City AS Location from Students
 
 -- HW12. [Medium] A month has 26 working days. Show each teacher's FirstName, monthly Salary, and the
 --       salary per working day in a column called DailySalary.
 --       Table: Teachers
 
+SELECT FirstName, Salary, Salary / 360 AS DailySalary from Teachers
 
 -- HW13. [Medium] House rent allowance (HRA) is 20% of the monthly salary. Show each teacher's FirstName,
 --       Salary, the HRA amount in a column called HRA, and Salary plus HRA in a column called GrossSalary.
