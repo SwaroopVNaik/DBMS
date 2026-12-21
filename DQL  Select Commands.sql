@@ -200,3 +200,8 @@ SELECT FirstName + ' ' +
 LastName + ' - ' + CAST(AdmissionYear AS VARCHAR(10)) + ' batch - CGPA ' + ISNUll(CAST(CGPA AS VARCHAR(5)), '') 
 AS Summary from Students
 
+SELECT * FROM Students 
+
+UPDATE Students SET FirstName = 'SWAROOP' , LastName = 'V Naik' WHERE FirstName = 'Swaroop' AND LastName = 'Naik'
+
+SELECT* FROM Students
