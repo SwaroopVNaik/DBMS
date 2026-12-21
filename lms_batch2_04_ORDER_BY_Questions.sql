@@ -16,14 +16,18 @@ GO
 -- Q1. [Simple] Show all departments in alphabetical order of DeptName. Show DeptCode and DeptName.
 --     Table: Departments
 
+SELECT Deptcode , DeptName From Departments ORDER BY DeptName ASC
+
 -- Q2. [Simple] Show the teachers from the highest salary to the lowest. Show FirstName, Designation and Salary.
 --     Table: Teachers
 
+SELECT FirstName, Designation, Salary From Teachers ORDER BY Salary DESC
 
 -- Q3. [Simple] Show the students from Hubballi in alphabetical order of FirstName.
 --     Show FirstName and LastName.
 --     Table: Students
 
+SELECT FirstName, LastName From Students Where City = 'Hubballi' ORDER BY FirstName ASC
 
 -- Q4. [Simple] Show the teachers by JoiningDate, the earliest first. Show FirstName and JoiningDate.
 --     Table: Teachers
@@ -35,14 +39,18 @@ ORDER BY JoiningDate ASC
 --     Show DeptId, FirstName and CGPA.
 --     Table: Students
 
+SELECT DeptId, FirstName, CGPA FROM Students ORDER BY  DeptId ASC , CGPA DESC
 
 -- Q6. [Medium] Show the Active students of the 2025 batch sorted by LastName, then FirstName.
 --     Table: Students
 
+SELECT FirstName, LastName FROM Students WHERE AdmissionYear = 2025 AND Status = 'ACTIVE' ORDER BY LastName ASC , FirstName ASC 
 
 -- Q7. [Medium] Show the teachers sorted by Designation A to Z, and inside each designation by
 --     ExperienceYears, highest first. Show Designation, FirstName and ExperienceYears.
 --     Table: Teachers
+
+SELECT Designation, FirstName, ExperienceYears From Teachers ORDER BY Designation ASC, ExperienceYears DESC
 
 
 -- Q8. [Complex] Show each teacher's FirstName and yearly salary (Salary x 12) in a column called AnnualSalary,
@@ -56,12 +64,15 @@ ORDER BY AnnualSalary DESC
 --     Then change the query so that only students who have a CGPA are shown.
 --     Table: Students
 
+SELECT FirstName, LastName, CGPA FROM Students ORDER BY CGPA ASC
+
+SELECT FirstName, LastName, CGPA FROM Students WHERE CGPA IS NOT NULL ORDER BY CGPA ASC
 
 -- Q10. [Complex] Show only FirstName, LastName and City of students, sorted by State A to Z, then City A to Z,
 --      then CGPA highest first. (State and CGPA are used for sorting but not shown.)
 --      Table: Students
 
-
+SELECT FirstName, LastName ,City from Students ORDER BY State ASC , City ASC, CGPA DESC
 
 /* ---------------------------------------------------------------------
    HOMEWORK
@@ -69,6 +80,7 @@ ORDER BY AnnualSalary DESC
 
 -- HW1. [Simple] Show the students sorted by LastName, A to Z. Show LastName and FirstName.
 --      Table: Students
+
 
 
 -- HW2. [Simple] Show the teachers sorted by ExperienceYears, highest first. Show FirstName and ExperienceYears.
@@ -155,3 +167,4 @@ ORDER BY AnnualSalary DESC
 -- HW20. [Complex] Sort all students by CGPA, highest first. Where do the first-year students (no CGPA) appear now?
 --       Compare with the lowest-first order. Show FirstName and CGPA.
 --       Table: Students
+
