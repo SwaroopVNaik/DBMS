@@ -7,7 +7,7 @@
    Write your query below each question.
    ===================================================================== */
 
-USE lms_batch2;
+USE LMS;
 GO
 
 /* ---------------------------------------------------------------------
@@ -18,6 +18,9 @@ GO
 --     called StudentCount, with the biggest city first.
 --     Table: Students
 
+SELECT City, count(*) AS StudentCount from students
+GROUP BY City ORDER BY StudentCount DESC
+
 
 -- Q2. [Medium] How many students are there in each department? Show DeptId and StudentCount, sorted by DeptId.
 --     Table: Students
@@ -27,6 +30,8 @@ GO
 --     Management). Show AdmissionType and TotalFees, highest first.
 --     Table: Students
 
+SELECT AdmissionType, SUM(FeesPaid) AS TotalFees From Students
+GROUP BY AdmissionType ORDER BY TotalFees DESC
 
 -- Q4. [Medium] For each teacher designation, show how many teachers have it and the highest salary in it.
 --     Show Designation, TeacherCount and HighestSalary.
@@ -41,6 +46,8 @@ GO
 -- Q6. [Complex] Which cities have more than 15 students? Show City and StudentCount, biggest first.
 --     Table: Students
 
+SELECT City , COUNT(*) AS StudentCount from Students
+GROUP BY City HAVING COUNT(*) > 15 ORDER BY StudentCount DESC
 
 -- Q7. [Complex] Looking only at Active students, which departments have an average CGPA above 7.6?
 --     Show DeptId, the number of Active students (ActiveStudents) and AvgCGPA, best first.
@@ -57,6 +64,10 @@ GO
 --     in one line, A to Z (TeacherNames). Why is there a group where DeptId is NULL?
 --     Table: Teachers
 
+SELECT * from Teachers
+
+SELECT DeptId , COUNT(*) AS number_of_Teachers , STRING_AGG(FirstName, '-') WITHIN GROUP (ORDER BY FirstName ASC) from Teachers
+GROUP BY DeptId 
 
 -- Q10. [Complex] Run  SELECT City, FirstName, COUNT(*) FROM Students GROUP BY City  and read the error.
 --      Why does it fail? Fix it so that each city shows the number of students and all their
