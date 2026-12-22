@@ -214,6 +214,11 @@ GROUP BY D.DeptName
 -- HW11. [Medium] Show the average CGPA of each department by name (DeptName and AvgCGPA), best first.
 --       Tables: Departments, Students
 
+SELECT D.DeptName, AVG(CGPA) AS AvgCGPA from Departments D
+INNER JOIN Students S
+ON S.DeptId = D.DeptId
+GROUP BY DeptName
+ORDER BY AvgCGPA DESC
 
 
 -- HW12. [Medium] Show the female students whose department is in Block B: FirstName and DeptName.
