@@ -9,7 +9,7 @@
 
 USE LMS;
 GO
-
+ 
 /* ---------------------------------------------------------------------
    CLASS QUESTIONS
    --------------------------------------------------------------------- */
@@ -17,7 +17,6 @@ GO
 -- Q1. [Medium] How many students come from each city? Show City and the number of students in a column
 --     called StudentCount, with the biggest city first.
 --     Table: Students
-
 SELECT City, count(*) AS StudentCount from students
 GROUP BY City ORDER BY StudentCount DESC
 
@@ -53,12 +52,25 @@ GROUP BY City HAVING COUNT(*) > 15 ORDER BY StudentCount DESC
 --     Show DeptId, the number of Active students (ActiveStudents) and AvgCGPA, best first.
 --     Which condition goes in WHERE and which in HAVING, and why?
 --     Table: Students
-
+ 
+SELECT * From Students
+SELECT DeptId, 
+COUNT(*) AS No_OF_Active_Students,
+AVG(CGPA) AS Average_CGPA
+From Students WHERE Status = 'Active'
+GROUP BY DeptId 
+HAVING AVG(CGPA) > 7.6
+ORDER BY Average_CGPA DESC
 
 -- Q8. [Complex] How many male and how many female students does each department have?
 --     Show DeptId, Gender and StudentCount, sorted by DeptId and then Gender.
 --     Table: Students
 
+SELECT * FROM Students
+
+SELECT DeptId, Gender, COUNT(*) AS StudentGenderCount from Students 
+GROUP BY DeptId , Gender
+ORDER BY Gender ASC
 
 -- Q9. [Complex] For each department (DeptId), show the number of teachers (TeacherCount) and their first names
 --     in one line, A to Z (TeacherNames). Why is there a group where DeptId is NULL?
@@ -74,6 +86,7 @@ GROUP BY DeptId
 --      first names in one line (column FirstNames).
 --      Table: Students
 
+SELECT City, FirstName, COUNT(*) FROM Students GROUP BY CITY 
 
 
 /* ---------------------------------------------------------------------
