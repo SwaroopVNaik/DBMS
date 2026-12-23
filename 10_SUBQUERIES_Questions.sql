@@ -37,7 +37,7 @@ SELECT FirstName, DeptId From Students Where DeptId IN (SELECT DeptId from Depar
 --     Don't include Faizan himself.
 --     Table: Students
 
-
+SELECT FirstName From Students Where MentorId IN (SELECT MentorId from Students Where StudentId = 1001) AND StudentId <> 1001
 
 -- Q5. [Medium] Which teachers are not mentoring any student? Show their FirstName.
 --     First try: WHERE TeacherId NOT IN (SELECT MentorId FROM Students)
@@ -45,15 +45,22 @@ SELECT FirstName, DeptId From Students Where DeptId IN (SELECT DeptId from Depar
 --     and with NOT EXISTS.
 --     Tables: Students, Teachers
 
+SELECT T.FirstName From Teachers T LEFT JOIN Students S ON S.MentorId = T.TeacherId WHERE S.MentorId IS NULL
+
+-- NOT IN (SELECT MentorId From Students)
+-- because there no such Teacher ID Present in Student Table Which is not in Student Table
 
 -- Q6. [Medium] Which departments have at least one teacher with more than 20 years of experience?
 --     Show DeptCode and DeptName. Use EXISTS.
 --     Tables: Departments, Teachers
 
+SELECT DeptCode, DeptName from Departments
+WHERE EXISTS (SELECT ExperienceYears FROM Teachers Where Departments.DeptId = Teachers.DeptId AND ExperienceYears > 20)
 
 -- Q7. [Medium] Show every department's DeptName and how many students it has (StudentCount), using a
 --     subquery inside the SELECT list (no JOIN, no GROUP BY). Departments with no students must show 0.
 --     Tables: Departments, Students
+
 
 
 -- Q8. [Medium] Find the second-highest teacher salary (SecondHighest) using MAX and a subquery.
