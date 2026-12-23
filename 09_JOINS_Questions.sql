@@ -135,7 +135,7 @@ SELECT T.FirstName, D.DeptCode From Teachers T
 FULL JOIN Departments D
 ON T.DeptId = D.DeptId 
 
--- Without using Join
+------------------- Without using Join -----------------------
 
 --  Teachers With Department
 SELECT T.FirstName, D.DeptCode From Teachers T
@@ -159,6 +159,9 @@ WHERE T.DeptId IS NULL
 --      How many matches are there? (Hint: CROSS JOIN the Departments table with itself.)
 --      Table: Departments
 
+SELECT DA.DeptCode AS Team1 , DB.DeptCode AS Team2 From Departments DA CROSS JOIN Departments DB
+WHERE DA.DeptId < DB.DeptId
+ORDER BY DA.DeptId , DB.DeptId ASC
 
 
 /* ---------------------------------------------------------------------
