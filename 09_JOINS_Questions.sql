@@ -98,20 +98,61 @@ ORDER BY NumberOfStudents DESC
 --     that have no students, which must show 0. Why must you use COUNT(s.StudentId) and not COUNT(*)?
 --     Tables: Departments, Students
 
+SELECT * From Departments
 
+SELECT D.DeptCode, COUNT(*) AS StudentCount FROM Departments D
+LEFT JOIN Students S 
+ON D.DeptId = S.DeptId
+GROUP BY D.DeptCode
+
+SELECT D.DeptCode, COUNT(*) AS StudentCount FROM Departments D
+INNER JOIN Students S 
+ON D.DeptId = S.DeptId
+GROUP BY D.DeptCode
 
 -- Q10. [Complex] For every department, list its Active students (DeptCode, FirstName). Departments with no Active
 --      students must still appear. First put Status = 'Active' in the WHERE clause, then move it into the
 --      ON clause. Which version is correct, and why does the other one lose departments?
 --      Tables: Departments, Students
 
+SELECT D.DeptCode, S.FirstName, S.Status From Departments D
+LEFT JOIN Students S
+ON D.DeptId = S.DeptId AND S.Status = 'ACTIVE'
+WHERE S.Status = 'ACTIVE'
 
+-- Correct Version
+SELECT D.DeptCode, S.FirstName, S.Status From Departments D
+LEFT JOIN Students S
+ON D.DeptId = S.DeptId AND S.Status = 'ACTIVE'
 
 -- Q11. [Complex] Show all teachers and all departments in one result: teacher FirstName and DeptCode.
 --      Include teachers who have no department AND departments that have no teacher .
 --      Which rows have NULLs, and why?
 --      Tables: Departments, Teachers
 
+-- Using Join
+SELECT T.FirstName, D.DeptCode From Teachers T
+FULL JOIN Departments D
+ON T.DeptId = D.DeptId 
+
+-- Without using Join
+
+--  Teachers With Department
+SELECT T.FirstName, D.DeptCode From Teachers T
+INNER JOIN Departments D
+ON T.DeptId = D.DeptId 
+UNION ALL -- To combine the tables we use union
+-- Teachers Don't Have Department
+SELECT T.FirstName, D.DeptCode From Teachers T
+LEFT JOIN Departments D
+ON T.DeptId = D.DeptId 
+WHERE D.DeptId IS NULL
+UNION ALL -- To combine the tables we use union
+-- Department Don't Have teachers
+SELECT T.FirstName, D.DeptCode From Departments D
+LEFT JOIN Teachers T
+ON D.DeptId = T.DeptId
+WHERE T.DeptId IS NULL
 
 -- Q12. [Complex] The sports committee is planning an inter-department cricket league where every department plays
 --      every other department exactly once. List all the matches as Team1 and Team2 (DeptCode).
@@ -224,14 +265,24 @@ ORDER BY AvgCGPA DESC
 -- HW12. [Medium] Show the female students whose department is in Block B: FirstName and DeptName.
 --       Tables: Departments, Students
 
+SELECT S.FirstName, D.DeptName FROM Students S
+INNER JOIN Departments D
+ON S.DeptId = D.DeptId
+WHERE S.Gender = 'F' AND D.Block = 'B'
 
 -- HW13. [Medium] Show each teacher's FirstName, Designation and the Block of their department, sorted by Block.
 --       Tables: Departments, Teachers
+
+SELECT T.FirstName , T.Designation, D.Block From Teachers T
+LEFT JOIN Departments D
+ON T.DeptId = D.DeptId
+ORDER BY D.Block ASC
 
 
 -- HW14. [Medium] How many students does each teacher mentor? Show the teacher's FirstName and MenteeCount,
 --       including teachers who mentor nobody (they should show 0), most first.
 --       Tables: Students, Teachers
+
 
 
 -- HW15. [Medium] For AIML students (DeptCode 'AIML'), show the student's FirstName, the DeptName and the mentor's
@@ -242,6 +293,7 @@ ORDER BY AvgCGPA DESC
 -- HW16. [Complex] Show the number of teachers in EVERY department (DeptCode and TeacherCount), including
 --       departments with no teachers, which must show 0.
 --       Tables: Departments, Teachers
+
 
 
 -- HW17. [Complex] Show each teacher's full name (TeacherName) and the full name of the person they report to
