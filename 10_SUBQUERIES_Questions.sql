@@ -45,7 +45,23 @@ SELECT FirstName From Students Where MentorId IN (SELECT MentorId from Students 
 --     and with NOT EXISTS.
 --     Tables: Students, Teachers
 
-SELECT T.FirstName From Teachers T LEFT JOIN Students S ON S.MentorId = T.TeacherId WHERE S.MentorId IS NULL
+SELECT DISTINCT T.FirstName From Teachers T LEFT JOIN Students S ON S.MentorId = T.TeacherId WHERE S.MentorId IS  NULL
+
+SELECT FirstName
+FROM Teachers
+WHERE TeacherId NOT IN (
+    SELECT MentorId
+    FROM Students
+    WHERE MentorId IS NOT NULL
+);
+
+SELECT T.FirstName
+FROM Teachers T
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Students S
+    WHERE S.MentorId = T.TeacherId
+);
 
 -- NOT IN (SELECT MentorId From Students)
 -- because there no such Teacher ID Present in Student Table Which is not in Student Table
@@ -61,11 +77,17 @@ WHERE EXISTS (SELECT ExperienceYears FROM Teachers Where Departments.DeptId = Te
 --     subquery inside the SELECT list (no JOIN, no GROUP BY). Departments with no students must show 0.
 --     Tables: Departments, Students
 
+SELECT DeptName ,
+(SELECT COUNT(StudentId) from Students S Where S.DeptId = D.DeptId) AS StudentCount
+from Departments D
 
 
 -- Q8. [Medium] Find the second-highest teacher salary (SecondHighest) using MAX and a subquery.
 --     No TOP, no OFFSET.
 --     Table: Teachers
+
+SELECT MAX(Salary) from Teachers
+Where Salary < (SELECT MAX(Salary) from Teachers)
 
 
 -- Q9. [Complex] Show the teachers who earn more than the average salary of their OWN department:
@@ -73,10 +95,19 @@ WHERE EXISTS (SELECT ExperienceYears FROM Teachers Where Departments.DeptId = Te
 --     who have no department?
 --     Table: Teachers
 
+SELECT FirstName, DeptId, Salary from Teachers T1
+Where Salary > (SELECT AVG(Salary) from Teachers T2
+WHERE T1.DeptId = T2.DeptId)
+
 
 -- Q10. [Complex] Which departments have an average student CGPA higher than the college's overall average CGPA?
 --      Show DeptName and AvgCGPA, best first.
 --      Tables: Departments, Students
+
+SELECT DeptID, AVG(CGPA) From Students
+GROUP BY DeptId
+HAVING AVG(CGPA) >
+(SELECT AVG(CGPA) AS AvgCGPA from Students)
 
 
 -- Q11. [Complex] Which departments have more students than the average department?
@@ -86,6 +117,13 @@ WHERE EXISTS (SELECT ExperienceYears FROM Teachers Where Departments.DeptId = Te
 --      (Count only departments that have students. Watch out for the INT average trap.)
 --      Table: Students
 
+SELECT DeptID , COUNT(*) AS DeptCode from students
+GROUP BY DeptID HAVING COUNT(*) >
+(
+SELECT AVG(DeptCount) from (
+SELECT DeptID, COUNT(*) AS DeptCount from Students
+GROUP BY DeptID) AS Temp
+)
 
 -- Q12. [Complex] Find the teacher(s) with the 3rd-highest salary without TOP or OFFSET. For each teacher,
 --      count how many DISTINCT salaries are higher than theirs (correlated subquery).
@@ -94,7 +132,8 @@ WHERE EXISTS (SELECT ExperienceYears FROM Teachers Where Departments.DeptId = Te
 
 
 
-/* ---------------------------------------------------------------------
+
+/* --------------------------------------------------------------------- 
    HOMEWORK
    --------------------------------------------------------------------- */
 
