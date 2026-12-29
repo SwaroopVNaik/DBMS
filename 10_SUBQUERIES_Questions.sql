@@ -141,23 +141,33 @@ GROUP BY DeptID) AS Temp
 --      experience of all teachers.
 --      Table: Teachers
 
+Select FirstName, ExperienceYears from Teachers
+where ExperienceYears > (Select AVG(ExperienceYears) AS AVGEXP from Teachers)
 
 -- HW2. [Simple] Show the FirstName and LastName of the students in the 'Civil Engineering' department.
 --      Find the DeptId with a subquery (no JOIN).
 --      Tables: Departments, Students
 
+Select FirstName , LastName from Students
+Where DeptId = (Select DeptID from Departments Where DeptID = 6)
 
 -- HW3. [Simple] Who is the lowest-paid teacher? Show FirstName and Salary. No TOP, no ORDER BY.
 --      Table: Teachers
 
+SELECT FirstName, Salary from Teachers
+Where Salary = (SELECT MIN(Salary) from Teachers)
 
 -- HW4. [Simple] Show the FirstName of the students whose mentor's Designation is 'Professor'.
 --      Use IN with a subquery on Teachers.
 --      Tables: Students, Teachers
 
+Select FirstName from Students
+Where MentorID IN (Select TeacherId
+from Teachers Where Designation = 'Professor')
 
 -- HW5. [Simple] Show the FirstName and LastName of the students admitted in the same year as student 1001.
 --      Table: Students
+
 
 
 -- HW6. [Medium] Which departments have no teachers at all? Show DeptCode and DeptName. Use NOT EXISTS.
